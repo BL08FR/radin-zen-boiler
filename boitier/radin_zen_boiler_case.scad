@@ -37,8 +37,13 @@ max31865_w = 28.3; max31865_d = 25.6;
 max_tol = 0.8;          // clearance on EACH side, adjust after
                         // measuring the real modules
 max_modules = 2;        // 1 = boiler only, 2 = boiler + tank
-usb_w = 14; usb_h = 8;                // micro-USB side opening
-dc_d = 10;                            // DC jack side opening
+usb_w = 16; usb_h = 10;               // generous micro-USB opening
+dc_d = 14;                            // generous DC jack opening
+// Wemos D1 R2 board (68.6 x 53.4 mm), connector edge against
+// the left wall so micro-USB and DC jack face their openings.
+board_x = wall + 1.2; board_y = 16;
+board_w = 68.6; board_d = 53.4; board_z = wall + 5;
+usb_center_y = board_y + 24; dc_center_y = board_y + 8;
 foot_pad_d = 12;                      // rubber pad / TPU foot
 part = "body"; // "body" | "face_receiver" | "face_transmitter"
                // | "lid_receiver" | "lid" | "feet"
@@ -67,9 +72,13 @@ module body() {
       for (x=[wall, body_w-wall-3])
         translate([x,1,face_bottom_z]) rotate([-face_angle,0,0])
           box(0,0,0, 3,3,face_len-2);
-      // board rails on the floor (D1 R2 lies flat, clone-tolerant)
-      box(14,18,wall, 72,3,4); box(14,66,wall, 72,3,4);
-      box(14,18,wall, 3,51,4);
+      // board cradle: connector edge at the left wall, rails
+      // on the other three sides, 5 mm standoff height
+      box(board_x,board_y-3,wall, board_w,3,5);
+      box(board_x,board_y+board_d,wall, board_w,3,5);
+      box(board_x+board_w,board_y,wall, 3,board_d,5);
+      for (x=[board_x+8,board_x+board_w-8], y=[board_y+8,board_y+board_d-8])
+        translate([x,y,wall]) cylinder(h=5,r=3,$fn=20);
       // lid screw posts, M3 self-tapping, 2.6 mm pilot;
       // front pair under the top deck, behind the slope
       for (x=[7,body_w-7], y=[26,body_d-7])
@@ -78,9 +87,10 @@ module body() {
     // side openings: micro-USB + DC jack (power choice is the
     // builder's: 5 V phone charger on micro-USB, or a jack
     // adapter of a voltage suited to THEIR board clone)
-    translate([-1,26,10]) cube([wall+2,usb_w,usb_h]);
-    translate([-1,48,14]) rotate([0,90,0])
-      cylinder(h=wall+2, r=dc_d/2, $fn=24);
+    translate([-1,usb_center_y-usb_w/2,board_z])
+      cube([wall+2,usb_w,usb_h]);
+    translate([-1,dc_center_y,board_z+5]) rotate([0,90,0])
+      cylinder(h=wall+2, r=dc_d/2, $fn=28);
     // low side vents (boiler side), none on top (dust)
     for (i=[0:5]) translate([body_w-wall-1,18+i*9,10])
       cube([wall+2,5,16]);
