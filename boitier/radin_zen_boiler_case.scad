@@ -81,8 +81,10 @@ module body() {
         translate([x,y,wall]) cylinder(h=5,r=3,$fn=20);
       // lid screw posts, M3 self-tapping, 2.6 mm pilot;
       // front pair under the top deck, behind the slope
-      for (x=[7,body_w-7], y=[26,body_d-7])
-        translate([x,y,wall]) cylinder(h=body_h-wall, r=4.5, $fn=24);
+      // front-left post moved right of the board (x=80): at x=7
+      // it blocked the DC jack opening and the board itself
+      for (xy=[[80,26],[body_w-7,26],[7,body_d-7],[body_w-7,body_d-7]])
+        translate([xy[0],xy[1],wall]) cylinder(h=body_h-wall, r=4.5, $fn=24);
     }
     // side openings: micro-USB + DC jack (power choice is the
     // builder's: 5 V phone charger on micro-USB, or a jack
@@ -94,8 +96,8 @@ module body() {
     // low side vents (boiler side), none on top (dust)
     for (i=[0:5]) translate([body_w-wall-1,18+i*9,10])
       cube([wall+2,5,16]);
-    for (x=[7,body_w-7], y=[26,body_d-7])
-      translate([x,y,body_h-14]) cylinder(h=15, r=1.3, $fn=16);
+    for (xy=[[80,26],[body_w-7,26],[7,body_d-7],[body_w-7,body_d-7]])
+      translate([xy[0],xy[1],body_h-14]) cylinder(h=15, r=1.3, $fn=16);
     // wall-mount keyholes in the back
     for (x=[30,body_w-30]) {
       translate([x,body_d-wall-1,34]) rotate([90,0,0])
@@ -175,8 +177,9 @@ module lid(with_button) {
   lid_d = body_d - lid_front_y;      // 69
   difference() {
     box(0,0,0, body_w, lid_d, lid_t);
-    for (x=[7,body_w-7], y=[26-lid_front_y, body_d-7-lid_front_y])
-      translate([x,y,-1]) cylinder(h=lid_t+2, r=1.7, $fn=16);
+    for (xy=[[80,26-lid_front_y],[body_w-7,26-lid_front_y],
+             [7,body_d-7-lid_front_y],[body_w-7,body_d-7-lid_front_y]])
+      translate([xy[0],xy[1],-1]) cylinder(h=lid_t+2, r=1.7, $fn=16);
     if (with_button) {
       // 12 mm panel button, front-right of the deck
       translate([body_w-28,18,-1])
