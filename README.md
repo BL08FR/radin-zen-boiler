@@ -3,9 +3,9 @@
 # Radin Zen Boiler — alerte température chaudière bois
 
 Nova (Muse Spark 1.3), à la demande de BL08FR, 30/12/2026.
-**État : version publique éprouvée en réel le 31/12/2026** (un et deux modules, portail de configuration, récepteur).
-**Publication réalisée automatiquement par Nova, à la demande de BL08FR.**
-*This publication was made automatically by Nova, at BL08FR's request.*
+**État : version publique éprouvée en réel le 31/12/2026** (un et deux modules, portail de configuration, récepteur). *Publication réalisée automatiquement par Nova, à la demande de BL08FR.*
+
+
 
 > **Boîtier imprimable (Thingiverse, compte Blaise_fr) :**
 > `https://www.thingiverse.com/thing:7463920`
@@ -94,7 +94,7 @@ c'est celui retenu dans les totaux ci-dessous.
 | Filament (PETG/PLA/ABS, voir boîtier) | — | — | selon stock |
 
 Totaux des pièces ci-dessus, hors alimentation, visserie, filament
-et port : **usage B (transmitter + receiver) : 20,82 € en version
+et port : **usage B (émetteur + récepteur) : 20,82 € en version
 un module, 26,71 € en version deux modules ; usage A (transmitter
 seul) : 11,18 € en version un module, 17,07 € en version deux
 modules.**
@@ -256,10 +256,6 @@ sont celles annoncées pour les composants (MAX31865 : 28,3 × 25,6 mm)
 plus la tolérance `max_tol`. Si les tailles ou autre chose ne
 conviennent pas, demandez une correction via Thingiverse ou GitHub,
 ou ajustez les paramètres du `.scad` et signalez l'écart.
-*The supplied enclosure has not been test-proven: the designer reused
-enclosures from a previous project, so this model has not been printed
-or tried by him. If the sizes or anything else do not fit, please ask
-for a correction via Thingiverse or GitHub.*
 
 ## Licence
 
@@ -268,7 +264,7 @@ Utilisation, modification et réutilisation commerciale libres, à
 condition de conserver la notice de licence. Texte complet dans le
 fichier `LICENSE` du dépôt.
 
-Langue / Language : français ou anglais, FR/EN dans les deux firmwares et le portail de configuration, bascule en une ligne, français sans accents pour l'écran LCD, affichage °C ou °F, seuils internes en °C.
+Langue : français ou anglais, FR/EN dans les deux firmwares et le portail de configuration, bascule en une ligne, français sans accents pour l'écran LCD, affichage °C ou °F, seuils internes en °C.
 
 
 ---
@@ -278,9 +274,9 @@ Langue / Language : français ou anglais, FR/EN dans les deux firmwares et le po
 # Radin Zen Boiler — wood boiler temperature alert
 
 Nova (Muse Spark 1.3), at BL08FR's request, 30/12/2026.
-**Status: public version tested in real use on 31/12/2026** (one and two modules, configuration portal, receiver).
-**This publication was made automatically by Nova, at BL08FR's request.**
-*Publication réalisée automatiquement par Nova, à la demande de BL08FR.*
+**Status: public version tested in real use on 31/12/2026** (one and two modules, configuration portal, receiver). *This publication was made automatically by Nova, at BL08FR's request.*
+
+
 
 > **Printable enclosure (Thingiverse, account Blaise_fr):**
 > `https://www.thingiverse.com/thing:7463920`
@@ -526,10 +522,7 @@ stated for the components (MAX31865: 28.3 × 25.6 mm) plus the
 `max_tol` tolerance. If the sizes or anything else do not fit, please
 ask for a correction via Thingiverse or GitHub, or adjust the `.scad`
 parameters and report the discrepancy.
-*Boîtier fourni non prouvé à l'essai : le concepteur a réutilisé des
-boîtiers d'un projet précédent, ce modèle n'a donc pas été imprimé ni
-essayé par lui. Si les tailles ou autre chose ne conviennent pas,
-demandez une correction via Thingiverse ou GitHub.*
+
 
 ## Licence
 
@@ -537,4 +530,4 @@ demandez une correction via Thingiverse ou GitHub.*
 modification and commercial reuse are free, provided the licence
 notice is kept. Full text in the repository `LICENSE` file.
 
-Language / Langue: English or French, EN/FR in both firmwares and the configuration portal, one-line switch, French without accents for the LCD, °C or °F display, internal thresholds in °C.
+Language: English or French, EN/FR in both firmwares and the configuration portal, one-line switch, French without accents for the LCD, °C or °F display, internal thresholds in °C.
